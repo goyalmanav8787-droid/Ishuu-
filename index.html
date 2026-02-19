@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Isha ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ff4e78,#ff9a9e);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.slide{
+background:#fff;
+width:360px;
+padding:25px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 25px rgba(0,0,0,0.3);
+display:none;
+animation:fade 1s ease;
+position:relative;
+z-index:2;
+}
+
+.active{display:block;}
+
+@keyframes fade{
+from{opacity:0;transform:scale(0.8);}
+to{opacity:1;transform:scale(1);}
+}
+
+h2{color:#ff2e63;}
+p{font-size:18px;color:#444;}
+
+button{
+padding:12px 25px;
+margin:10px;
+border:none;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+}
+
+.yes{background:#ff2e63;color:white;}
+.no{background:#bbb;}
+
+.typing{
+border-right:2px solid #ff2e63;
+white-space:nowrap;
+overflow:hidden;
+width:0;
+animation:typing 3s steps(40,end) forwards;
+}
+
+@keyframes typing{
+to{width:100%;}
+}
+
+.heart,.rose{
+position:absolute;
+font-size:20px;
+animation:float 7s linear infinite;
+}
+
+@keyframes float{
+0%{bottom:-10px;opacity:0;}
+50%{opacity:1;}
+100%{bottom:100%;opacity:0;}
+}
+
+.firework{
+position:absolute;
+width:10px;
+height:10px;
+background:red;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+to{transform:scale(10);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgm" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.addEventListener("click",()=>{
+document.getElementById("bgm").play();
+},{once:true});
+</script>
+
+<!-- Slides -->
+
+<div class="slide active">
+<h2 class="typing">Isha ❤️</h2>
+<p class="typing">
+Jab tum paas hoti ho,<br>
+duniya khud hi khamosh ho jaati hai...
+</p>
+<button class="yes" onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<p class="typing">
+Tum meri aadat ban chuki ho,<br>
+tum meri zarurat ban chuki ho 💖
+</p>
+<button class="yes" onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<p class="typing">
+Main perfect nahi hoon,<br>
+par mera pyaar bilkul saccha hai ❤️
+</p>
+<button class="yes" onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<p class="typing">Will you be my Valentine?</p>
+<button class="yes" onclick="next()">Yes</button>
+<button class="no" onclick="hide(this)">No</button>
+</div>
+
+<div class="slide">
+<p class="typing">Kya tum hamesha sirf meri hi bankr rhogi?</p>
+<button class="yes" onclick="next()">Yes</button>
+<button class="no" onclick="hide(this)">No</button>
+</div>
+
+<div class="slide">
+<p class="typing">Kya tum pehle jaisi bankr rhogi?</p>
+<button class="yes" onclick="next()">Yes</button>
+<button class="no" onclick="hide(this)">No</button>
+</div>
+
+<div class="slide">
+<p class="typing">Kya tum meri baatein maanogi?</p>
+<button class="yes" onclick="next()">Yes</button>
+<button class="no" onclick="hide(this)">No</button>
+</div>
+
+<div class="slide">
+<h2>Manav ❤️ Isha</h2>
+<p class="typing">
+Tum meri Valentine ho 💖<br>
+Aur main tumhara... hamesha ke liye ❤️<br><br>
+I Love You Isha 🥹
+</p>
+</div>
+
+<script>
+let slides=document.querySelectorAll(".slide");
+let index=0;
+
+function next(){
+slides[index].classList.remove("active");
+index++;
+slides[index].classList.add("active");
+}
+
+function hide(btn){
+btn.style.display="none";
+}
+
+// Hearts
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+},500);
+
+// Roses
+setInterval(()=>{
+let r=document.createElement("div");
+r.className="rose";
+r.innerHTML="🌹";
+r.style.left=Math.random()*100+"%";
+document.body.appendChild(r);
+setTimeout(()=>r.remove(),7000);
+},900);
+
+// Fireworks on final slide
+setInterval(()=>{
+if(index==7){
+let f=document.createElement("div");
+f.className="firework";
+f.style.left=Math.random()*100+"%";
+f.style.top=Math.random()*100+"%";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+},300);
+</script>
+
+</body>
+</html>
